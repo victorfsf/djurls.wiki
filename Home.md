@@ -2,5 +2,5 @@
 
 - [Installation](#)
 - [Usage](#)
-  - Decorator: [@umap](#)
-  - Function: [uconf](#)
+  - [The **umap** decorator](#)
+  - [The **uconf** function](#)
