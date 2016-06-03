@@ -70,7 +70,7 @@ umap(r'^example/$', name='example')(
 )
 ```
 
-#### Namespaces & Includes
+### Namespaces & Includes
 
 ###### You can also use namespaces/includes with `umap`:
 
@@ -105,7 +105,7 @@ class ClassBasedView(View):
 
 ```
 
-#### What does it do?
+### What does it do?
 
 ###### By using the `umap` decorator, you won't need to set your URLs like in the example below:
 
