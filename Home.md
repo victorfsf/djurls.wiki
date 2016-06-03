@@ -4,7 +4,8 @@
 - [Requirements](#requirements)
 - [Usage](#)
   - [The **umap** decorator](#)
-    - [Namespaces & Includes](#)
+    - [Namespaces & Includes](#namespaces--includes)
+    - [Namespaces & Includes](#doing-the-examples-above-is-the-same-as-doing)
   - [The **uconf** function](#)
 
 
@@ -104,7 +105,9 @@ class ClassBasedView(View):
 
 ```
 
-#### Doing the examples above is the same as doing:
+#### What does it do?
+
+###### By using the `umap` decorator, you won't need to set your URLs like in the example below:
 
 File: **project/app/urls.py**
 ```python
@@ -132,4 +135,3 @@ urlpatterns = [
 
 
 ## The `uconf` function
-
