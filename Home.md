@@ -5,7 +5,7 @@
 - [Usage](#)
   - [The **umap** decorator](#)
     - [Namespaces & Includes](#namespaces--includes)
-    - [Namespaces & Includes](#doing-the-examples-above-is-the-same-as-doing)
+    - [What does it do?](#what-does-it-do)
   - [The **uconf** function](#)
 
 
