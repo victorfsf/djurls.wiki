@@ -26,7 +26,7 @@ djURLs works with the following Python/Django versions:
 
 # Usage
 
-*Based on Django 1.9*
+*Based on Django 1.9 & Python 3.5* (it's basically the same with the other versions).
 
 ## The `umap` decorator
 
