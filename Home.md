@@ -7,7 +7,7 @@
     - [Namespaces & Includes](#namespaces--includes)
     - [Patterns Priority](#patterns-priority)
     - [What does it do?](#what-does-it-do)
-  - [The **uconf** function](#)
+  - [The **uconf** function](#the-uconf-function)
 
 
 # Installation
