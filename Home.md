@@ -3,7 +3,7 @@
 - [Installation](#installation)
 - [Requirements](#requirements)
 - [Usage](#)
-  - [The **umap** decorator](#)
+  - [The **umap** decorator](#the-umap-decorator)
     - [Namespaces & Includes](#namespaces--includes)
     - [What does it do?](#what-does-it-do)
   - [The **uconf** function](#)
