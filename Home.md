@@ -105,6 +105,54 @@ class ClassBasedView(View):
 
 ```
 
+### Patterns priority
+
+Setting a priority makes sure that certain patterns will be found first. Take the following URLs, for example:
+
+```python
+from app.views import fn_based_view
+from app.views import ClassBasedView
+from django.conf.urls import url
+
+urlpatterns = [
+    url(r'^(?P<test>[-\w]+)/$', ClassBasedView.as_view()),
+    url(r'^test/$', fn_based_view, name='example'),
+]
+```
+
+Without the right order, you'll never be able to reach the last pattern, since the url *"test/"* will match the first case. By knowing which patterns should come first, you can avoid this problem. The right thing to do would be:
+
+```python
+from app.views import fn_based_view
+from app.views import ClassBasedView
+from django.conf.urls import url
+
+urlpatterns = [
+    # if the URL is 'test/', it'll match the first one.
+    url(r'^test/$', fn_based_view, name='example'),
+    # otherwise, it'll match the last one.
+    url(r'^(?P<step>[-\w]+)/$', ClassBasedView.as_view()),
+]
+```
+
+Now, with `umap`'s `priority` argument, you can define which patterns comes first:
+
+```
+from django.views.generic import View
+from djurls import umap
+
+
+# No priority means that umap will run 'urlpatterns.append'.
+@umap(r'^(?P<step>[-\w]+)/$')
+class ClassBasedView(View):
+    pass
+
+# priority 0 means it should be at the beginning of the urlpatterns list.
+@umap(r'^test/$', name='example', priority=0)
+def fn_based_view(request):
+    return
+
+```
 ### What does it do?
 
 ###### By using the `umap` decorator, you won't need to set your URLs like in the example below:
@@ -125,8 +173,8 @@ included_patterns = [
 ]
 
 urlpatterns = [
-    url(r'^namespace/', include(namespace_patterns, namespace='test'),
-    url(r'^include/', include(included_patterns),
+    url(r'^namespace/', include(namespace_patterns, namespace='test')),
+    url(r'^include/', include(included_patterns)),
     url(r'^example/$', ClassBasedView.as_view(
             template_name='app/example.html'), name='example'),
 ]
