@@ -110,6 +110,7 @@ class ClassBasedView(View):
 
 Setting a priority makes sure that certain patterns will be found first. Take the following URLs, for example:
 
+File: **project/app/urls.py**
 ```python
 from app.views import fn_based_view
 from app.views import ClassBasedView
@@ -123,6 +124,7 @@ urlpatterns = [
 
 Without the right order, you'll never be able to reach the last pattern, since the url `test/` will match the first case. By knowing which patterns should come first, you can avoid this problem. The right thing to do would be:
 
+File: **project/app/urls.py**
 ```python
 from app.views import fn_based_view
 from app.views import ClassBasedView
@@ -138,6 +140,7 @@ urlpatterns = [
 
 Now, with `umap`'s `priority` argument, you can define which patterns comes first:
 
+File: **project/app/views.py**
 ```python
 from django.views.generic import View
 from djurls import umap
@@ -185,3 +188,30 @@ urlpatterns = [
 
 
 ## The `uconf` function
+
+###### `uconf` lets you set a namespace or include value, then returns a decorator with one of these values already set. See the examples below:
+
+File: **project/app/views.py**
+```python
+from django.views.generic import View
+from djurls import uconf
+
+# creates a decorator with the namespace already set.
+cbv = uconf(namespace='cbv')
+# creates a decorator with the include already set.
+fbv = uconf(include='fn_based_patterns')
+
+# even though these views have the same name/url,
+# they are not the same:
+#     one belongs to the 'cbv' namespace, 
+#     the other belongs to the 'fn_based_patterns' list.
+
+@cbv(r'^example/$', name='example')
+class ClassBasedView(View):
+    pass
+
+@fbv(r'^example/$', name='example')
+def fn_based_view(request):
+    return
+
+```
