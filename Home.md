@@ -5,6 +5,7 @@
 - [Usage](#)
   - [The **umap** decorator](#the-umap-decorator)
     - [Namespaces & Includes](#namespaces--includes)
+    - [Patterns Priority](#patterns-priority)
     - [What does it do?](#what-does-it-do)
   - [The **uconf** function](#)
 
@@ -105,7 +106,7 @@ class ClassBasedView(View):
 
 ```
 
-### Patterns priority
+### Patterns Priority
 
 Setting a priority makes sure that certain patterns will be found first. Take the following URLs, for example:
 
@@ -120,7 +121,7 @@ urlpatterns = [
 ]
 ```
 
-Without the right order, you'll never be able to reach the last pattern, since the url *"test/"* will match the first case. By knowing which patterns should come first, you can avoid this problem. The right thing to do would be:
+Without the right order, you'll never be able to reach the last pattern, since the url `test/` will match the first case. By knowing which patterns should come first, you can avoid this problem. The right thing to do would be:
 
 ```python
 from app.views import fn_based_view
@@ -137,7 +138,7 @@ urlpatterns = [
 
 Now, with `umap`'s `priority` argument, you can define which patterns comes first:
 
-```
+```python
 from django.views.generic import View
 from djurls import umap
 
@@ -153,6 +154,7 @@ def fn_based_view(request):
     return
 
 ```
+
 ### What does it do?
 
 ###### By using the `umap` decorator, you won't need to set your URLs like in the example below:
